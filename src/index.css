@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #F26A1B;
+  --color-on-primary: #311208;
+  --color-primary-deep: #CA5100;
+  --color-on-primary-deep: #060606;
+  --color-secondary: #3B1A0F;
+  --color-on-secondary: #FFF8EB;
+  --color-chocolate-dark: #251913;
+  --color-on-chocolate-dark: #FFF8EB;
+  --color-cream-gold: #F6E3B0;
+  --color-on-cream-gold: #3B1A0F;
+  --color-fire-red: #D62828;
+  --color-on-fire-red: #FFFFFF;
+  --color-flame-yellow: #FFB703;
+  --color-on-flame-yellow: #311208;
+  --color-surface: #FFF8EB;
+  --color-on-surface: #3B1A0F;
+  --color-surface-container: #FFEAD2;
+  --color-on-surface-container: #3B1A0F;
+  --color-surface-container-high: #FFDBCC;
+  --color-on-surface-container-high: #311208;
+  --color-outline: #805345;
+  --color-outline-subtle: #D9C2B8;
+  --color-success: #1F7A3E;
+  --color-on-success: #FFFFFF;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  --font-script: "Kaushan Script", cursive, sans-serif;
+  --font-headline: "Barlow Condensed", sans-serif;
+  --font-title: "Nunito", sans-serif;
+  --font-body: "Nunito", sans-serif;
+  --font-label: "Nunito", sans-serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 40px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 16px;
+
+  --text-script-lg: 4rem;
+  --text-script-lg--line-height: 4.5rem;
+  --text-script-lg--letter-spacing: -0.5px;
+
+  --text-script-md: 2rem;
+  --text-script-md--line-height: 2.375rem;
+
+  --text-headline-xl: 3rem;
+  --text-headline-xl--line-height: 3.25rem;
+  --text-headline-xl--letter-spacing: 0.5px;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-lg--letter-spacing: 0.25px;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.75rem;
+  --text-headline-md--letter-spacing: 0.25px;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.625rem;
+
+  --text-title-md: 1.125rem;
+  --text-title-md--line-height: 1.5rem;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+
+  --text-label-lg: 0.9375rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.25px;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.5px;
+}
+
+@layer utilities {
+  .font-headline {
+    font-family: var(--font-headline);
+    font-weight: 800;
+  }
+  .font-title {
+    font-family: var(--font-title);
+    font-weight: 800;
+  }
+  .font-label {
+    font-family: var(--font-label);
+    font-weight: 700;
+  }
+  .font-script {
+    font-family: var(--font-script);
+    font-weight: 400;
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes badgeBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.page-enter {
+  animation: fadeSlideIn 250ms ease-out;
+}
+
+.badge-bounce {
+  animation: badgeBounce 350ms ease-out;
+}
+
+.modal-pop {
+  animation: modalPop 220ms ease-out;
+}
+
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #F26A1B;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease-out;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline.active-nav::after {
+  transform: scaleX(1);
+}
+
+.btn-proto {
+  transition: transform 200ms ease-out, opacity 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out;
+}
+
+.btn-proto:hover {
+  transform: scale(1.03);
+}
+
+.btn-proto:active {
+  transform: scale(0.97);
+}
+
+.card-proto {
+  transition: transform 240ms ease-out, box-shadow 240ms ease-out;
+}
+
+.card-proto:hover {
+  transform: translateY(-4px);
+}
+
+.card-proto img.card-zoom {
+  transition: transform 280ms ease-out;
+}
+
+.card-proto:hover img.card-zoom {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .badge-bounce,
+  .modal-pop {
+    animation: none;
+  }
+  .btn-proto:hover,
+  .card-proto:hover,
+  .card-proto:hover img.card-zoom {
+    transform: none;
+  }
+}
